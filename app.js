@@ -59,20 +59,42 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
-async function copyText(text, msg = "Copied!") {
+function copyText(text, successMsg = "Copied!") {
+  // Always attempt synchronous execCommand first so webviews & Safari never lose the user gesture
+  let copiedSync = false;
   try {
-    await navigator.clipboard.writeText(text);
-    showToast(msg);
-  } catch {
     const ta = document.createElement("textarea");
     ta.value = text;
+    ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
-    document.execCommand("copy");
+    ta.setSelectionRange(0, text.length);
+    copiedSync = document.execCommand("copy");
     ta.remove();
-    showToast(msg);
+  } catch {
+    copiedSync = false;
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => showToast(successMsg))
+      .catch(() => {
+        if (copiedSync) {
+          showToast(successMsg);
+        } else {
+          window.prompt("Copy this invite link:", text);
+        }
+      });
+  } else if (copiedSync) {
+    showToast(successMsg);
+  } else {
+    window.prompt("Copy this invite link:", text);
   }
 }
 
@@ -930,19 +952,18 @@ function wireActiveTabEvents(root) {
     });
   });
 
-  // Share invite (native mobile share sheet with clipboard fallback)
-  root.querySelector("#copy-share-link-btn")?.addEventListener("click", async () => {
+  // Share / copy invite link (synchronous copy on desktop/webviews, native share on mobile)
+  root.querySelector("#copy-share-link-btn")?.addEventListener("click", () => {
     const url = window.location.origin + window.location.pathname;
     const text = `🎄 Christmas at Bald Cypress (Dec 25–26) — schedule, overnight RSVP, potluck & $50 Secret Santa:`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "Christmas at Bald Cypress", text, url });
-        return;
-      } catch {
-        // User cancelled or share failed; fall back to copy
-      }
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile && navigator.share) {
+      navigator.share({ title: "Christmas at Bald Cypress", text, url }).catch(() => {
+        copyText(`${text}\n${url}`, "Invite link copied!");
+      });
+      return;
     }
-    copyText(`${text}\n${url}`, "Invite link copied!");
+    copyText(`${text}\n${url}`, "Invite link copied! Paste into any chat.");
   });
 
   // Overnight RSVP
