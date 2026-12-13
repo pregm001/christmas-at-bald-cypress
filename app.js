@@ -952,18 +952,22 @@ function wireActiveTabEvents(root) {
     });
   });
 
-  // Share / copy invite link (synchronous copy on desktop/webviews, native share on mobile)
+  // Share / copy clean invite URL (synchronous copy on desktop/webviews, native share on mobile)
   root.querySelector("#copy-share-link-btn")?.addEventListener("click", () => {
     const url = window.location.origin + window.location.pathname;
-    const text = `🎄 Christmas at Bald Cypress (Dec 25–26) — schedule, overnight RSVP, potluck & $50 Secret Santa:`;
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     if (isMobile && navigator.share) {
-      navigator.share({ title: "Christmas at Bald Cypress", text, url }).catch(() => {
-        copyText(`${text}\n${url}`, "Invite link copied!");
-      });
+      navigator
+        .share({
+          title: "Christmas at Bald Cypress · Dec 25–26",
+          url,
+        })
+        .catch(() => {
+          copyText(url, "Link copied!");
+        });
       return;
     }
-    copyText(`${text}\n${url}`, "Invite link copied! Paste into any chat.");
+    copyText(url, "Link copied! Paste into any chat.");
   });
 
   // Overnight RSVP
