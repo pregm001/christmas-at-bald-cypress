@@ -724,7 +724,7 @@ function renderHostModal() {
     <div id="host-err" class="notice error hidden" style="margin-bottom:12px;"></div>
 
     <h3>1. Secret Santa Roster (${participants.length})</h3>
-    <p class="muted" style="margin-bottom:10px;">Guests can add themselves from the WhatsApp link, or you can pre-add names here.</p>
+    <p class="muted" style="margin-bottom:10px;">Guests can add themselves from the invite link, or you can pre-add names here.</p>
     <form id="host-add-p" class="grid-2" style="margin-bottom:12px;">
       <input id="host-p-name" type="text" placeholder="Add participant name..." required />
       <button type="submit" class="btn btn-primary btn-sm">+ Add Participant</button>
@@ -791,7 +791,7 @@ function renderHostModal() {
     <div class="divider"></div>
     <h3>${participants.length >= 4 ? "3" : "2"}. Draw Secret Santas</h3>
     <p class="muted" style="margin-bottom:12px;">
-      Matches stay 100% private — even you won't see who anyone else drew. Everyone unlocks their match right from the WhatsApp link.
+      Matches stay 100% private — even you won't see who anyone else drew. Everyone unlocks their match right from the invite link.
     </p>
     <button type="button" class="btn btn-accent btn-lg" id="host-draw-btn" ${participants.length < 3 ? "disabled" : ""}>
       🎲 ${isDrawn ? "Re-Draw Secret Santas" : "Draw Secret Santas Now"}
