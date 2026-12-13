@@ -230,7 +230,7 @@ function renderFlowTab() {
           📍 ${esc(event.address)} ↗
         </a>
         <button type="button" class="hero-chip" id="copy-share-link-btn" style="cursor:pointer;">
-          🔗 Copy Link for WhatsApp
+          📤 Share Invite
         </button>
       </div>
     </section>
@@ -930,11 +930,19 @@ function wireActiveTabEvents(root) {
     });
   });
 
-  // Copy WhatsApp share link
-  root.querySelector("#copy-share-link-btn")?.addEventListener("click", () => {
+  // Share invite (native mobile share sheet with clipboard fallback)
+  root.querySelector("#copy-share-link-btn")?.addEventListener("click", async () => {
     const url = window.location.origin + window.location.pathname;
-    const msg = `🎄 Christmas at Bald Cypress (Dec 25–26)!\nSchedule, overnight RSVP, potluck sign-up & $50 Secret Santa are all in one link:\n${url}`;
-    copyText(msg, "WhatsApp invite message copied!");
+    const text = `🎄 Christmas at Bald Cypress (Dec 25–26) — schedule, overnight RSVP, potluck & $50 Secret Santa:`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Christmas at Bald Cypress", text, url });
+        return;
+      } catch {
+        // User cancelled or share failed; fall back to copy
+      }
+    }
+    copyText(`${text}\n${url}`, "Invite link copied!");
   });
 
   // Overnight RSVP
