@@ -82,8 +82,7 @@ function defaultState() {
           subtitle: "Momos are provided by us — feel free to bring a side or drink if you'd like!",
           hostNote: "Momos & main spread hosted by us",
           items: [
-            { id: "slot-momo-1", item: "Momos (Main Spread)", by: "Hosts (Provided)", locked: true, suggested: false },
-            { id: "slot-momo-2", item: "Momo Dipping Achar / Extra Spice", by: "", suggested: true },
+            { id: "slot-momo-1", item: "Momos & Dipping Achar (Main Spread)", by: "Hosts (Provided)", locked: true, suggested: false },
             { id: "slot-momo-3", item: "Wine / Beer / Holiday Drinks", by: "", suggested: true },
           ],
         },
@@ -114,7 +113,7 @@ function defaultState() {
           title: "Hot Chocolate, Snacks & Sleepover",
           subtitle: "For Dec 25 game night and Dec 26 morning gift opening.",
           items: [
-            { id: "slot-snk-1", item: "Hot Chocolate & Toppings (marshmallows, whipped cream)", by: "", suggested: true },
+            { id: "slot-snk-1", item: "Hot Chocolate with Marshmallows", by: "Hosts (Provided)", locked: true, suggested: false },
             { id: "slot-snk-2", item: "Chips, Dips, or Grazing Board", by: "", suggested: true },
             { id: "slot-snk-3", item: "Late-Night / Kids' Snacks", by: "", suggested: true },
           ],
