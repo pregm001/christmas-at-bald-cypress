@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Christmas at Bald Cypress · Dec 25–26</title>
+  <meta name="description" content="Christmas at Bald Cypress — Dec 25 Momo Dinner & Sleepover, Dec 26 Hot Chocolate, $50 Secret Santa, Breakfast & Holiday Feast." />
+  <meta property="og:title" content="Christmas at Bald Cypress · Dec 25–26" />
+  <meta property="og:description" content="Momo dinner, sleepover, $50 Secret Santa, potluck sign-up & relaxed holiday schedule at 9818 Bald Cypress Dr." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <span class="brand-crest" aria-hidden="true">🌲</span>
+        <div>
+          <div class="brand-title">Christmas at Bald Cypress</div>
+          <div class="brand-sub">Dec 25–26 · Rockville, MD</div>
+        </div>
+      </div>
+      <button type="button" class="host-btn" id="open-host-btn" title="Host Controls">
+        <span aria-hidden="true">⚙️</span>
+        <span>Host</span>
+      </button>
+    </div>
+
+    <nav class="tab-bar" role="tablist" aria-label="Event sections">
+      <button type="button" class="tab-btn active" role="tab" data-tab="flow" aria-selected="true">
+        <span class="tab-icon" aria-hidden="true">✨</span>
+        <span>The Flow</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-tab="potluck" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">🍽️</span>
+        <span>Potluck</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-tab="santa" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">🎁</span>
+        <span>Secret Santa</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="app" class="main-shell" aria-live="polite"></main>
+
+  <div id="host-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Host Controls">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Organizer Controls</span>
+          <h2>Host Dashboard</h2>
+        </div>
+        <button type="button" class="icon-close" id="close-host-btn" aria-label="Close">×</button>
+      </div>
+      <div id="host-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <p>Christmas at Bald Cypress · 9818 Bald Cypress Dr, Rockville, MD 20850</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
